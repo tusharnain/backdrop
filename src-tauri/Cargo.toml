@@ -1,0 +1,55 @@
+[package]
+name = "backdrop"
+version = "0.1.0"
+description = "A modern wallpaper manager"
+authors = []
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tusharnain4578/backdrop"
+
+[lib]
+name = "backdrop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri              = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+serde              = { version = "1", features = ["derive"] }
+serde_json         = "1"
+tokio              = { version = "1", features = ["full"] }
+reqwest            = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+rusqlite           = { version = "0.31", features = ["bundled"] }
+toml               = "0.8"
+dirs               = "5"
+chrono             = { version = "0.4", features = ["serde"] }
+uuid               = { version = "1", features = ["v4", "serde"] }
+thiserror          = "1"
+anyhow             = "1"
+rand               = "0.8"
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait        = "0.1"
+sha2               = "0.10"
+url                = "2"
+urlencoding        = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "4", features = ["tokio"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Foundation",
+] }
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+opt-level   = "s"
+strip       = true
+lto         = true
+codegen-units = 1
