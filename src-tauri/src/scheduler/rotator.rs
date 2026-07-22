@@ -29,26 +29,20 @@ impl Rotator {
     pub fn resume(&mut self) { self.paused = false; }
     pub fn is_paused(&self) -> bool { self.paused }
 
-    /// Starts the background rotation loop, cancelling any previous one.
     pub fn start(&mut self, app: AppHandle, interval_mins: u32) {
-        if let Some(h) = self.handle.take() {
-            h.abort();
-        }
+        if let Some(h) = self.handle.take() { h.abort(); }
 
         let handle = tokio::spawn(async move {
             let mut ticker =
                 time::interval(time::Duration::from_secs(interval_mins as u64 * 60));
-            ticker.tick().await; // skip the immediate first tick
+            ticker.tick().await;
 
             loop {
                 ticker.tick().await;
 
                 let state = app.state::<AppState>();
 
-                {
-                    let rotator = state.rotator.read().await;
-                    if rotator.is_paused() { continue; }
-                }
+                if state.rotator.read().await.is_paused() { continue; }
 
                 let config = state.config.read().await;
                 if !config.data.schedule.enabled { continue; }
@@ -56,7 +50,6 @@ impl Rotator {
                 drop(config);
 
                 if registry.is_empty() { continue; }
-
                 let Some(provider) = registry.pick_random() else { continue };
 
                 match provider.next(&state.paths).await {
@@ -66,13 +59,12 @@ impl Rotator {
                             Err(e) => { tracing::error!("setter detect: {e}"); continue; }
                         };
                         if let Err(e) = setter.set(&wallpaper.path).await {
-                            tracing::error!("wallpaper set: {e}");
-                            continue;
+                            tracing::error!("set wallpaper: {e}"); continue;
                         }
                         state.rotator.write().await.set_current(wallpaper.clone());
-                        let _ = state.history.write().await.insert(&wallpaper);
+                        let _ = state.history.lock().await.insert(&wallpaper);
                     }
-                    Err(e) => tracing::error!("provider error: {e}"),
+                    Err(e) => tracing::error!("provider: {e}"),
                 }
             }
         });
@@ -81,8 +73,6 @@ impl Rotator {
     }
 
     pub fn stop(&mut self) {
-        if let Some(h) = self.handle.take() {
-            h.abort();
-        }
+        if let Some(h) = self.handle.take() { h.abort(); }
     }
 }

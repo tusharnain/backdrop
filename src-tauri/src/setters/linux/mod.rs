@@ -5,7 +5,7 @@ pub mod sway;
 pub mod xfce;
 
 use std::sync::Arc;
-use crate::error::{BackdropError, Result};
+use crate::error::Result;
 use super::traits::WallpaperSetter;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

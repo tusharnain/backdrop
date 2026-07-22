@@ -12,20 +12,20 @@ static IMAGE_EXTS: &[&str] = &["jpg", "jpeg", "png", "webp", "bmp", "tiff"];
 
 pub struct LocalProvider {
     id: String,
-    name: String,
+    _name: String,
     folder: String,
 }
 
 impl LocalProvider {
     pub fn new(id: String, name: String, folder: String) -> Self {
-        Self { id, name, folder }
+        Self { id, _name: name, folder }
     }
 }
 
 #[async_trait]
 impl Provider for LocalProvider {
     fn id(&self) -> &str { &self.id }
-    fn name(&self) -> &str { &self.name }
+    fn name(&self) -> &str { "Local" }
 
     async fn next(&self, _paths: &AppPaths) -> Result<Wallpaper> {
         let dir = Path::new(&self.folder);

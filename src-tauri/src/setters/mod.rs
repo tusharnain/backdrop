@@ -10,7 +10,7 @@ pub mod windows;
 pub mod macos;
 
 use std::sync::Arc;
-use crate::error::{BackdropError, Result};
+use crate::error::Result;
 use traits::WallpaperSetter;
 
 #[cfg(target_os = "linux")]

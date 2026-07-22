@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- background -->
+  <rect width="1024" height="1024" rx="200" fill="#0f172a"/>
+  <!-- sky gradient simulation -->
+  <rect x="80" y="80" width="864" height="864" rx="140" fill="#1e293b"/>
+  <!-- sun -->
+  <circle cx="512" cy="340" r="90" fill="#fbbf24" opacity="0.95"/>
+  <!-- horizon glow -->
+  <ellipse cx="512" cy="580" rx="420" ry="80" fill="#f59e0b" opacity="0.18"/>
+  <!-- mountains back -->
+  <polygon points="80,760 280,380 480,580 680,300 880,580 944,760" fill="#1e40af" opacity="0.7"/>
+  <!-- mountains front -->
+  <polygon points="80,860 220,560 380,700 520,480 680,660 820,500 944,720 944,860" fill="#1d4ed8" opacity="0.9"/>
+  <!-- ground -->
+  <rect x="80" y="820" width="864" height="124" rx="0" fill="#1e3a8a"/>
+  <rect x="80" y="900" width="864" height="44" rx="0" fill="#1e3a8a"/>
+  <!-- clip corners -->
+  <rect x="80" y="80" width="864" height="864" rx="140" fill="none" stroke="#0f172a" stroke-width="0"/>
+</svg>
