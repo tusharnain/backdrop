@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Backdrop
+GenericName=Wallpaper Manager
+Comment=Rotate your desktop wallpaper from folders and daily online sources
+Exec=backdrop-gui
+Icon=io.github.backdrop
+Terminal=false
+Categories=GTK;GNOME;Utility;DesktopSettings;
+Keywords=wallpaper;background;desktop;image;
+StartupNotify=true
+StartupWMClass=io.github.backdrop

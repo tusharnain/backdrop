@@ -1,0 +1,141 @@
+# ─────────────────────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ─────────────────────────────────────────────────────────────
+# Virtual environments
+# ─────────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# ─────────────────────────────────────────────────────────────
+# Testing / linting / typing
+# ─────────────────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+htmlcov/
+.hypothesis/
+.cache/
+nosetests.xml
+
+# ─────────────────────────────────────────────────────────────
+# Type checkers
+# ─────────────────────────────────────────────────────────────
+.pyre/
+.pytype/
+.dmypy.json
+dmypy.json
+
+# ─────────────────────────────────────────────────────────────
+# Editors / IDEs / AI assistants
+# ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+.cursor/
+.aider*
+*.swp
+*.swo
+*.swn
+*~
+.\#*
+\#*\#
+.project
+.pydevproject
+.spyderproject
+.spyproject
+.ropeproject
+*.sublime-project
+*.sublime-workspace
+
+# ─────────────────────────────────────────────────────────────
+# OS files
+# ─────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─────────────────────────────────────────────────────────────
+# Secrets / local config
+# ─────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets.toml
+*.pem
+*.key
+
+# ─────────────────────────────────────────────────────────────
+# GTK / GNOME build artifacts
+# ─────────────────────────────────────────────────────────────
+*.gresource
+*.gresource.xml.bak
+*.mo
+*.compiled
+
+# ─────────────────────────────────────────────────────────────
+# Documentation builds
+# ─────────────────────────────────────────────────────────────
+docs/_build/
+docs/api/
+site/
+
+# ─────────────────────────────────────────────────────────────
+# Backdrop runtime data
+# ─────────────────────────────────────────────────────────────
+*.log
+logs/
+cache/
+.backdrop/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
