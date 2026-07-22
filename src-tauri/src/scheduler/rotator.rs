@@ -1,5 +1,5 @@
-use tokio::{task::JoinHandle, time};
-use tauri::{AppHandle, Manager};
+use tokio::time;
+use tauri::{AppHandle, Manager, async_runtime};
 use crate::{
     providers::ProviderRegistry,
     setters,
@@ -7,7 +7,7 @@ use crate::{
 };
 
 pub struct Rotator {
-    handle: Option<JoinHandle<()>>,
+    handle: Option<async_runtime::JoinHandle<()>>,
     paused: bool,
     current: Option<crate::domain::wallpaper::Wallpaper>,
 }
@@ -32,7 +32,7 @@ impl Rotator {
     pub fn start(&mut self, app: AppHandle, interval_mins: u32) {
         if let Some(h) = self.handle.take() { h.abort(); }
 
-        let handle = tokio::spawn(async move {
+        let handle = async_runtime::spawn(async move {
             let mut ticker =
                 time::interval(time::Duration::from_secs(interval_mins as u64 * 60));
             ticker.tick().await;
